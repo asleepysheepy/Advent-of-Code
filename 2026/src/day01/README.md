@@ -1,5 +1,7 @@
 # --- Day 1: Dusty Shed ---
 
+[original](https://adventofcode.com/2026/day/1)
+
 ## Part One
 
 "So, you know how we've been having such bad weather?" The Elf's hat is almost
