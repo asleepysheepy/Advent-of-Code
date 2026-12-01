@@ -1,0 +1,19 @@
+{
+  "name": "advent2025",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "fix": "biome check --fix .",
+    "lint": "biome lint .",
+    "format": "npm run lint && npm run fix",
+    "day1": "node src/day1/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@biomejs/biome": "2.3.4"
+  }
+}
