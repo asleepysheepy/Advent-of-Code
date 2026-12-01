@@ -1,15 +1,19 @@
-# advent_2026
+# Advent of Code - 2026
 
-To install dependencies:
+Advent of code solutions for 2026.
 
-```bash
-bun install
-```
+## Dependencies
 
-To run:
+- [Bun](https://bun.sh/) - JS/TS runtime and package manager
+- [Biome](https://biomejs.dev/) - Linter and formatter
 
-```bash
-bun run index.ts
-```
+## Setup
 
-This project was created using `bun init` in bun v1.3.9. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+1. Make sure you have the latest version of Bun installed. [(Bun installation guide)](https://bun.sh/docs/installation)
+2. Install dependencies with `bun install`
+
+## Usage
+
+- `bun start` - run solutions for each day and part
+- `bun test` - run tests
+- `bun format` - run Biome's linter and formatter
