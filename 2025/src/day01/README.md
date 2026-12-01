@@ -1,4 +1,6 @@
---- Day 1: Secret Entrance ---
+# --- Day 1: Secret Entrance ---
+
+## Part One
 
 The Elves have good news and bad news.
 
@@ -43,8 +45,8 @@ Because the dial is a circle, turning the dial left from 0 one click makes it
 point at 99. Similarly, turning the dial right from 99 one click makes it point
 at 0.
 
-So, if the dial were pointing at 5, a rotation of L10 would cause it to point at
-95. After that, a rotation of R5 could cause it to point at 0.
+So, if the dial were pointing at 5, a rotation of L10 would cause it to point
+at 95. After that, a rotation of R5 could cause it to point at 0.
 
 The dial starts by pointing at 50.
 
@@ -55,6 +57,7 @@ decoy. The actual password is the number of times the dial is left pointing at
 
 For example, suppose the attached document contained the following rotations:
 
+```txt
 L68
 L30
 R48
@@ -65,9 +68,11 @@ L1
 L99
 R14
 L82
+```
 
 Following these rotations would cause the dial to move as follows:
 
+```txt
 The dial starts by pointing at 50.
 The dial is rotated L68 to point at 82.
 The dial is rotated L30 to point at 52.
@@ -79,15 +84,15 @@ The dial is rotated L1 to point at 99.
 The dial is rotated L99 to point at 0.
 The dial is rotated R14 to point at 14.
 The dial is rotated L82 to point at 32.
+```
 
 Because the dial points at 0 a total of three times during this process, the
 password in this example is 3.
 
 Analyze the rotations in your attached document. What's the actual password to
 open the door?
-1132
 
---- Part Two ---
+## Part Two
 
 You're sure that's the right password, but the door won't open. You knock, but
 nobody answers. You build a snowman while you think.

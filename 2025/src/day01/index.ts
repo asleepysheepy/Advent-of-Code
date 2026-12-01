@@ -1,13 +1,21 @@
-import { readAndParseFile } from '../helpers.js'
-
 const RANGE_MIN = 0
 const RANGE_MAX = 99
 const RANGE = 100
 const STARTING_POINT = 50
 
-function partOne(data) {
+async function loadDataFromFile() {
+  const file = Bun.file('src/day01/input.txt')
+  const fileData = await file.text()
+  const data = fileData.split('\n')
+  data.pop()
+  return data
+}
+
+async function partOne(input?: string[]) {
+  const data = input ? input : await loadDataFromFile()
+
   let currentPosition = STARTING_POINT
-  let numZeros = 0
+  let countZeros = 0
 
   for (const entry of data) {
     // Get the direction and magnitude from the current entry
@@ -26,7 +34,7 @@ function partOne(data) {
     const newPosition = currentPosition + moveBy
 
     if (newPosition >= RANGE_MIN && newPosition <= RANGE_MAX) {
-    // If new position is in range accept as is
+      // If new position is in range accept as is
       currentPosition = newPosition
     } else if (newPosition < RANGE_MIN) {
       // If new position is below range add (subtract) it from RANGE to get new position
@@ -38,16 +46,18 @@ function partOne(data) {
 
     // if new current position is 0, add to zero count
     if (currentPosition === 0) {
-      numZeros++
+      countZeros++
     }
   }
 
-  return numZeros
+  return countZeros
 }
 
-function partTwo(data) {
+async function partTwo(input?: string[]) {
+  const data = input ? input : await loadDataFromFile()
+
   let currentPosition = STARTING_POINT
-  let numZeros = 0
+  let countZeros = 0
 
   for (const entry of data) {
     // Get the direction and magnitude from the current entry
@@ -56,7 +66,7 @@ function partTwo(data) {
 
     // If the number from the entry is > 99, resize to be between 0 and 99
     if (num > RANGE_MAX) {
-      // numZeros += Math.floor(num / RANGE)
+      countZeros += Math.floor(num / RANGE)
       num = num % RANGE
     }
 
@@ -70,38 +80,26 @@ function partTwo(data) {
       // If new position is in range accept as is
       currentPosition = newPosition
 
+      // if new current position is 0, add to zero count
+      if (currentPosition === 0) {
+        countZeros++
+      }
     } else if (newPosition < RANGE_MIN) {
       // If new position is below range add (subtract) it from RANGE to get new position
+      if (currentPosition !== 0) {
+        countZeros++
+      }
       currentPosition = RANGE + newPosition
-      numZeros++
     } else if (newPosition > RANGE_MAX) {
       // If new position is above range, subtract RANGE to get new position
+      if (currentPosition !== 0) {
+        countZeros++
+      }
       currentPosition = newPosition - RANGE
-      numZeros++
-    }
-
-    // if new current position is 0, add to zero count
-    if (currentPosition === 0) {
-      numZeros++
     }
   }
 
-  return numZeros
+  return countZeros
 }
 
-const realData = readAndParseFile('./src/day1/input.txt')
-const testData = [
-  'L68',
-  'L30',
-  'R48',
-  'L5',
-  'R60',
-  'L55',
-  'L1',
-  'L99',
-  'R14',
-  'L82',
-]
-
-console.log(`--- PART I ---\nTest: ${partOne(testData)}\nActual: ${partOne(realData)}`)
-console.log(`--- PART I ---\nTest: ${partTwo(testData)}\nActual: ${partTwo(realData)}`)
+export const day01 = { name: 'Secret Entrance', partOne, partTwo }
