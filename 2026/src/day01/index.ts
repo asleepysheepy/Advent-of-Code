@@ -15,42 +15,35 @@ function getDataCounts(data: number[]) {
   return [...counts.entries()]
 }
 
+type countsStore = [number, number][]
+function sortData(
+  data: countsStore,
+  sortFn: (a: countsStore[0], b: countsStore[0]) => number,
+) {
+  return data
+    .toSorted(sortFn)
+    .slice(0, 3)
+    .map(([value]) => value)
+}
+
 function multiply(data: number[]) {
   return data.reduce((acc, num) => acc * num, 1)
 }
 
 async function partOne(input?: number[]) {
-  let data: number[]
-  if (!input) {
-    data = await loadDataFromFile()
-  } else {
-    data = input
-  }
-
+  const data = input ? input : await loadDataFromFile()
   const counts = getDataCounts(data)
 
-  const threeHighest = counts
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([value]) => value)
+  const threeHighest = sortData(counts, (a, b) => b[1] - a[1])
 
   return multiply(threeHighest)
 }
 
 async function partTwo(input?: number[]) {
-  let data: number[]
-  if (!input) {
-    data = await loadDataFromFile()
-  } else {
-    data = input
-  }
-
+  const data = input ? input : await loadDataFromFile()
   const counts = getDataCounts(data)
 
-  const threeLowest = counts
-    .sort((a, b) => a[1] - b[1])
-    .slice(0, 3)
-    .map(([value]) => value)
+  const threeLowest = sortData(counts, (a, b) => a[1] - b[1])
 
   return multiply(threeLowest)
 }
