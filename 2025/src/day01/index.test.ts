@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { day01 } from '@/day01'
 
-describe('Advent 2026 - Day 01', () => {
+describe('Advent 2025 - Day 01', () => {
   const mockData = [
     'L68',
     'L30',

@@ -1,5 +1,7 @@
 # --- Day 1: Secret Entrance ---
 
+[original](https://adventofcode.com/2025/day/1)
+
 ## Part One
 
 The Elves have good news and bad news.
