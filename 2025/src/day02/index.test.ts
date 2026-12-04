@@ -6,14 +6,14 @@ describe('Advent 2025 - Day 02', () => {
     '11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124'
 
   describe('Part One', () => {
-    it('should return the number of times the dial stops on zero', async () => {
+    it('should return the number of invalid IDs', async () => {
       const result = await day02.partOne(mockData)
       expect(result).toBe(1227775554)
     })
   })
 
   describe('Part Two', () => {
-    it('should return the number of times the dial stops on or passes zero', async () => {
+    it('should return the number of invalid IDs', async () => {
       const result = await day02.partTwo(mockData)
       expect(result).toBe(4174379265)
     })
